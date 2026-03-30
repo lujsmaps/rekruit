@@ -754,6 +754,99 @@ const customStyles = {
     margin: '1rem 0 0 0',
     maxWidth: '90%',
   },
+  processesPage: {
+    width: '100vw',
+    height: '100vh',
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'hidden',
+  },
+  processesHeader: {
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    padding: '1.5rem 2rem 1rem 2rem',
+    borderBottom: '2px solid #0f0f0f',
+    backgroundColor: '#f4f1e6',
+  },
+  processesContent: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(250px, 1fr) 3fr',
+    flex: 1,
+    overflow: 'hidden',
+  },
+  companySidebar: {
+    borderRight: '2px solid #0f0f0f',
+    padding: '1.5rem',
+    overflowY: 'auto',
+    backgroundColor: '#fff',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.5rem',
+  },
+  companyMain: {
+    padding: '3rem',
+    overflowY: 'auto',
+    backgroundColor: '#f4f1e6',
+  },
+  companySearch: {
+    width: '100%',
+    padding: '0.75rem',
+    marginBottom: '1rem',
+    border: '1px solid #0f0f0f',
+    fontFamily: "'Courier New', monospace",
+    fontSize: '0.9rem',
+    outline: 'none',
+    backgroundColor: '#fcfcfc',
+  },
+  companyTab: {
+    padding: '0.6rem 1rem',
+    cursor: 'pointer',
+    border: '1px solid transparent',
+    fontFamily: "'EB Garamond', serif",
+    fontSize: '1.1rem',
+    transition: 'all 0.1s ease',
+    borderRadius: '4px',
+    textAlign: 'left',
+    background: 'none',
+    width: '100%',
+  },
+  activeCompanyTab: {
+    backgroundColor: '#0f0f0f',
+    color: '#f4f1e6',
+    fontWeight: 'bold',
+  },
+  companyTitle: {
+    fontFamily: "'EB Garamond', serif",
+    fontSize: '3rem',
+    margin: '0 0 1rem 0',
+    fontWeight: 500,
+  },
+  companyMeta: {
+    fontFamily: "'Courier New', monospace",
+    fontSize: '0.9rem',
+    color: '#666',
+    marginBottom: '2rem',
+    textTransform: 'uppercase',
+    letterSpacing: '1px',
+  },
+  companySection: {
+    marginBottom: '2.5rem',
+  },
+  companySectionTitle: {
+    fontFamily: "'EB Garamond', serif",
+    fontSize: '1.5rem',
+    fontWeight: 600,
+    borderBottom: '1px solid #ddd',
+    paddingBottom: '0.5rem',
+    marginBottom: '1rem',
+  },
+  companyText: {
+    fontSize: '1.2rem',
+    lineHeight: 1.5,
+    color: '#333',
+  },
 };
 
 const Typewriter = () => {
@@ -1111,6 +1204,87 @@ const LearnPage = () => {
   );
 };
 
+const ProcessesPage = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCompany, setSelectedCompany] = useState('Adams Street');
+
+  const companies = [
+    'Adams Street', 'Advent International', 'Aeris Partners', 'Alpine Investors', 'Apollo Global Management', 'Ares Management', 'Audax Group', 'Bain Capital', 'Bank of America', 'Barclays', 'BlackRock', 'Blackstone Group', 'Blackstone Private Wealth Solutions', 'Blackstone Strategic Partners', 'BMO Capital Markets', 'BNP Paribas', 'Canaccord Genuity', 'Centerview Partners', 'Citadel', 'Citi', 'Citizens Bank', 'D.E. Shaw', 'DC Advisory', 'Deloitte Corporate Finance', 'Deutsche Bank', 'Dodge & Cox', 'Ducera Partners', 'Eastdil Secured', 'Ernst & Young (EY)', 'Evercore', 'Financial Technology Partners (FT Partners)', 'GCM Grosvenor', 'General Atlantic', 'Goldman Sachs', 'Greenhill', 'GTCR', 'Guggenheim Partners', 'Houlihan Lokey', 'ICONIQ Capital', 'Insight Partners', 'Intrepid', 'J.P. Morgan', 'Jane Street', 'Jefferies', 'KeyBanc', 'KKR', 'Lazard', 'Leerink Partners', 'LionTree', 'Macquarie Group', 'Miller Buckfire', 'Moelis & Co.', 'Morgan Stanley', 'MUFG', 'Nomura', 'Oak Hill', 'Perella Weinberg Partners', 'Piper Sandler', 'PJT Partners', 'PNC Capital Markets', 'Prudential Global Investment Management', 'Raine Group', 'Raymond James', 'Rothschild & Co.', 'Shea & Co.', 'Sixth Street', 'Société Générale', 'Stephens', 'Summit Partners', 'TD Securities', 'Tesla (FP&A)', 'The Sage Group', 'UBS', 'Union Square Advisors', 'Vista Equity Partners', 'Warburg Pincus', 'Weiss Asset Management', 'Wells Fargo', 'William Blair'
+  ];
+
+  const filteredCompanies = companies.filter(c =>
+    c.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div style={customStyles.processesPage}>
+      <header style={customStyles.processesHeader}>
+        <h1 style={customStyles.learnTitle}>Company Processes</h1>
+        <Link to="/dashboard" style={customStyles.backLink}>
+          ← Back to Dashboard
+        </Link>
+      </header>
+
+      <div style={customStyles.processesContent}>
+        <aside style={customStyles.companySidebar}>
+          <input
+            type="text"
+            placeholder="Search companies..."
+            style={customStyles.companySearch}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          {filteredCompanies.map(company => (
+            <button
+              key={company}
+              style={{
+                ...customStyles.companyTab,
+                ...(selectedCompany === company ? customStyles.activeCompanyTab : {})
+              }}
+              onClick={() => setSelectedCompany(company)}
+            >
+              {company}
+            </button>
+          ))}
+          {filteredCompanies.length === 0 && (
+            <p style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: '#999', textAlign: 'center', marginTop: '1rem' }}>
+              No firms found.
+            </p>
+          )}
+        </aside>
+
+        <main style={customStyles.companyMain}>
+          <div style={customStyles.companyMeta}>Walkthrough & Insights</div>
+          <h2 style={customStyles.companyTitle}>{selectedCompany}</h2>
+
+          <div style={customStyles.companySection}>
+            <h3 style={customStyles.companySectionTitle}>Interview Timeline</h3>
+            <p style={customStyles.companyText}>
+              Typical recruitment timeline involves early application cycles, followed by initial HireVue or phone screens, and concluding with a multi-round superday.
+            </p>
+          </div>
+
+          <div style={customStyles.companySection}>
+            <h3 style={customStyles.companySectionTitle}>Technical Focus</h3>
+            <p style={customStyles.companyText}>
+              Expect deep dives into valuation methodologies (DCF, Comps, Precedents) and industry-specific mental math. Be prepared for rigorous capital structure questions.
+            </p>
+          </div>
+
+          <div style={customStyles.companySection}>
+            <h3 style={customStyles.companySectionTitle}>Previous Superday Questions</h3>
+            <div style={{ ...customStyles.companyText, fontFamily: "'Courier New', monospace", fontSize: '1rem', background: 'rgba(0,0,0,0.03)', padding: '1.5rem', borderRadius: '4px', borderLeft: '4px solid #0f0f0f' }}>
+              1. Walk me through a DCF from start to finish.<br />
+              2. How does a $10 increase in depreciation affect all three financial statements?<br />
+              3. Why this firm specifically versus our primary competitors?
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+};
+
 const Dashboard = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
@@ -1134,7 +1308,7 @@ const Dashboard = () => {
       label: 'Module 03',
       title: 'Company Processes',
       description: 'Read the walkthroughs from over 180+ firms, interview questions, and their timelines. Gain insights for top firms\' super-day questions.',
-      path: '/dashboard'
+      path: '/processes'
     },
     {
       id: 'practice',
@@ -1236,7 +1410,7 @@ const ScrollManager = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const isScrollable = pathname === '/dashboard' || pathname === '/learn';
+    const isScrollable = pathname === '/dashboard' || pathname === '/learn' || pathname === '/processes';
     document.body.style.overflow = isScrollable ? 'auto' : 'hidden';
 
     // Cleanup not strictly necessary here because useEffect runs on every pathname change,
@@ -1286,6 +1460,7 @@ const App = () => {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/learn" element={<LearnPage />} />
+          <Route path="/processes" element={<ProcessesPage />} />
         </Routes>
       </div>
     </Router>
